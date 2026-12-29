@@ -2,6 +2,7 @@ package sigar_test
 
 import (
 	"errors"
+	"fmt"
 	"runtime"
 	"time"
 
@@ -91,3 +92,10 @@ var _ = Describe("ConcreteSigar", func() {
 		Expect(fsUsage.Total).To(Equal(uint64(0)))
 	})
 })
+
+func ExampleConcreteSigar_GetFileSystemUsage() {
+	// GetFileSystemUsage reports disk space in KiB.
+	usage := sigar.FileSystemUsage{Used: 1536 * 1024}
+	fmt.Printf("%.2f GiB used\n", float64(usage.Used)/1024/1024)
+	// Output: 1.50 GiB used
+}

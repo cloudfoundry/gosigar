@@ -84,6 +84,8 @@ type FileSystemList struct {
 	List []FileSystem
 }
 
+// FileSystemUsage reports disk space in kibibytes (KiB, 1024 bytes).
+// Total, Used, Free and Avail are sizes. Files and FreeFiles are counts.
 type FileSystemUsage struct {
 	Total     uint64
 	Used      uint64
