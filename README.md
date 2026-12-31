@@ -16,6 +16,21 @@ in pure go/cgo, rather than cgo bindings for libsigar.
     $ go run free.go
     $ go run ps.go
 
+## Filesystem usage units
+
+`GetFileSystemUsage` and `FileSystemUsage.Get` report `Total`, `Used`, `Free`
+and `Avail` in **KiB**. Divide by 1024 twice to convert KiB to GiB.
+`Files` and `FreeFiles` are counts, not sizes.
+
+```go
+s := sigar.ConcreteSigar{}
+usage, err := s.GetFileSystemUsage(path)
+if err != nil {
+    return err
+}
+fmt.Printf("%.2f GiB used\n", float64(usage.Used)/1024/1024)
+```
+
 ## Supported platforms
 
 Currently targeting modern flavors of macOS (Darwin), Windows and Linux.
